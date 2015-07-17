@@ -111,7 +111,7 @@ $ gulp
 
 This time we have another issue. gulp could find gulpfile but couldnot find a task called `default` in the gulpfile. We will fix this in just a second.
 
-#### gulp task creation
+#### Creating gulp tasks
 
 To understand how to create a task, we will first try to understand gulp's API.
 
