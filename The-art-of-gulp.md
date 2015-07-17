@@ -275,6 +275,171 @@ $ gulp -T
 [19:16:38] └── Awesome
 ```
 
+#### Task composition, execution order
+
+In gulp a task can be composed of some other task(s). 
+
+```js
+gulp.task('A', ['B']);
+```
+When we run task A, we run task B. A serves as an alias in this case, just another definition for task B.
+But A can be a task that is a composition of multiple tasks.
+
+```js
+gulp.task('A', ['B', 'C', 'D']);
+```
+When we run A, the tasks B, C, D execute asynchronously.
+
+What if we want some tasks to be execute synchronously? We could use the popular helper module, [run-sequence](https://github.com/OverZealous/run-sequence)
+
+```js
+gulp.task('A', function(callback) {
+  runSequence('B',
+              ['C', 'D'],
+              'E',
+              callback);
+});
+```
+
+Running task A runs B, C, D, and E. It's gauranteed that B runs first. After it finishes, C, D run parallely(asynchronously) and when both of them finish it runs E.
+
+Also, we can pass in a callback to runSequence, to do something after everything finishes. Quite handy!
+
+Let's take a look at a couple of examples.
+
+#### Example 1 : Holy Gaucamoly!
+
+Quite recently i learnt how to make gaucamole. And i can't believe that it's so simple to make some nice tasty gauc.
+
+The recipe i follow is:
+
+> Chop onions, tomatoes, chillies(serrano,peppers), scoop out the inside of avacado. Put it all in a bowl and mash it up together. Add some gaucomole mix that you can get at the local store, cilantro, and lime, salt for flavor.
+
+We would like to try mimic this procedure using gulp.
+
+We can divide our gaucamole recipe into 3 parts. Ingredient preparation, mixing it all up and then adding final flavor based ingredients.
+
+```js
+var gulp = require('gulp');
+var runSequence = require('run-sequence');
+
+gulp.task('Cut Onions', function(){
+    console.log('Cutting oninons!');
+});
+
+
+gulp.task('Cut Tomatoes', function(){
+    console.log('Cutting tomatoes!');
+});
+
+gulp.task('Cut Peppers', function(){
+    console.log('Cutting peppers!');
+});
+
+gulp.task('Scoop Avacado', function(){
+    console.log('Avacadooo!');
+});
+
+gulp.task('Mash n Mix', function(){
+    console.log('Mix everything!');
+});
+
+
+gulp.task('Add Cilantro', function(){
+    console.log('Add some flavor!');
+});
+
+
+gulp.task('Add gauc mix', function(){
+      console.log('Some spicy gaucamole mix :)');        
+});
+
+
+gulp.task('Add lime', function(){
+    console.log('Nice and sour!');
+});
+
+gulp.task('Prepare ingredients', ['Cut Onions', 'Cut Tomatoes', 'Cut Peppers', 'Scoop Avacado']);
+
+gulp.task('Add extras', ['Add Cilantro', 'Add gauc mix', 'Add lime']);
+
+gulp.task('Recipe', function (){
+    runSequence('Prepare ingredients','Mash n Mix', 'Add extras'); 
+    console.log('We have amazing gauc ready for you!');
+});
+
+```
+
+Let's first list out all the tasks.
+
+```sh
+$ gulp -T
+[21:13:58] Using gulpfile c:\sameeri\Code-gulp\gulpfile.js
+[21:13:58] Tasks for c:\sameeri\Code-gulp\gulpfile.js
+[21:13:58] ├── Cut Onions
+[21:13:58] ├── Cut Tomatoes
+[21:13:58] ├── Cut Peppers
+[21:13:58] ├── Scoop Avacado
+[21:13:58] ├── Mash n Mix
+[21:13:58] ├── Add Cilantro
+[21:13:58] ├── Add gauc mix
+[21:13:58] ├── Add lime
+[21:13:58] ├─┬ Prepare ingredients
+[21:13:58] │ ├── Cut Onions
+[21:13:58] │ ├── Cut Tomatoes
+[21:13:58] │ ├── Cut Peppers
+[21:13:58] │ └── Scoop Avacado
+[21:13:58] ├─┬ Add extras
+[21:13:58] │ ├── Add Cilantro
+[21:13:58] │ ├── Add gauc mix
+[21:13:58] │ └── Add lime
+[21:13:58] └── Recipe
+```
+
+Let's run our code. 
+
+```sh
+$ gulp Recipe                                                      
+[21:14:40] Using gulpfile c:\sameeri\Code-gulp\gulpfile.js         
+[21:14:40] Starting 'Recipe'...                                    
+[21:14:40] Starting 'Cut Onions'...                                
+Cutting oninons!                                                   
+[21:14:40] Finished 'Cut Onions' after 182 μs                      
+[21:14:40] Starting 'Cut Tomatoes'...                              
+Cutting tomatoes!                                                  
+[21:14:40] Finished 'Cut Tomatoes' after 109 μs                    
+[21:14:40] Starting 'Cut Peppers'...                               
+Cutting peppers!                                                   
+[21:14:40] Finished 'Cut Peppers' after 86 μs                      
+[21:14:40] Starting 'Scoop Avacado'...                             
+Avacadooo!                                                         
+[21:14:40] Finished 'Scoop Avacado' after 93 μs                    
+[21:14:40] Starting 'Prepare ingredients'...                       
+[21:14:40] Finished 'Prepare ingredients' after 3.69 μs            
+[21:14:40] Starting 'Mash n Mix'...                                
+Mix everything!                                                    
+[21:14:40] Finished 'Mash n Mix' after 85 μs                       
+[21:14:40] Starting 'Add Cilantro'...                              
+Add some flavor!                                                   
+[21:14:40] Finished 'Add Cilantro' after 87 μs                     
+[21:14:40] Starting 'Add gauc mix'...                              
+Some spicy gaucamole mix :)                                        
+[21:14:40] Finished 'Add gauc mix' after 119 μs                    
+[21:14:40] Starting 'Add lime'...                                  
+Nice and sour!                                                     
+[21:14:40] Finished 'Add lime' after 135 μs                        
+[21:14:40] Starting 'Add extras'...                                
+[21:14:40] Finished 'Add extras' after 3.69 μs   
+We have amazing gauc ready for you!                  
+[21:14:40] Finished 'Recipe' after 16 ms                           
+                                                                   
+```
+Nice!  Let's look at another example.
+
+#### Example 2: A sample BUILD process
+
+
+
 #### src and dest
 
 
