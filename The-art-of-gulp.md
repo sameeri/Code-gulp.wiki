@@ -198,3 +198,19 @@ add helps in task creation, and start runs the tasks. We can create a map of Orc
 |add|task|task creation|
 |start|run|task execution|
 
+Awesome! Let's go write our first task.
+
+#### gulp task creation
+
+To define/create a task in gulp is very easy. Use the `task` api.
+
+```js
+gulp.task('default', function doSomething(){
+  console.log('This is default. I am important for gulp tried to find me if you don't specify a task!');
+}
+```
+
+Task api let's you define a task by giving it a name and specifying a callback function.
+The function tells gulp what to do when it executes that task.
+
+
