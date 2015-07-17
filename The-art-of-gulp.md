@@ -8,7 +8,7 @@ If you have ever worked with statically compiled languages, you might have encou
 
 This was originally what would mean to say : to build - compile the source code of the project and get it to make ready for use! Is it building was synonymous to 'is it compiling?'. Programs in the olden days, would just run on the same machine, either as Console or Graphical interfaces. Over the years different `kinds` of apps, some that run inside a browser(web apps.), others that run on mobile devices etc, programs that run inside appliances, have surfaced. Also, with different kinds of process and practice improvements, the notion of a build process, has become very important in an application's development process and to organizations in general. This includes open source projects. The `state` of the project's build is a crucial aspect.
 
-> loosely defined, `Build process` is a series of tasks that might include things like compilation, running tests, deployment etc.
+> Loosely defined, a `build process` is a series of tasks that run to do different things like compilation, running tests, deployment etc.
 
 The process can usually be [automated](https://en.wikipedia.org/wiki/Build_automation). Build tools let you define these steps of a build process, and help you execute them.
 
@@ -260,7 +260,7 @@ This is default. I am important for gulp tried to find me if you don't specify a
 |switch|behavior|
 |------|--------|
 |--version, -v| Display version info|
-|--tasks -T|Displays available tasks|
+|--tasks, -T|Displays available tasks|
 
 ```sh
 $ gulp --version
