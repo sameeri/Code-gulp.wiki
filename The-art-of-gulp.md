@@ -207,20 +207,51 @@ To define/create a task in gulp is very easy. Use the `task` api.
 ```js
 gulp.task('default', function doSomething(){
   console.log("This is default. I am important for gulp tried to find me if you don't specify a task!");
-}
+});
 ```
 
 Task api let's you define a task by giving it a name and specifying a callback function.
 The function tells gulp what to do when it executes that task.
 
-Now when we run gulp it find a "default task" and it executes it.
+Now when we run gulp it finds a "default task" and it executes it.
+
+```sh
+$ gulp
+[19:13:05] Using gulpfile c:\sameeri\Code-gulp\gulpfile.js
+[19:13:05] Starting 'default'...
+This is default. I am important for gulp tried to find me if you don't specify a task!
+[19:13:05] Finished 'default' after 185 μs
+```
+
+#### Running tasks
 
 Add another task.
 
 ```js
-gulp.task('Awesome', function doSomething(){
+gulp.task('Awesome', function (){
   console.log('Taking gulp awesomeness in steps!');
-}
+});
 ```
+How can we run this? 
 
-We can run this
+It's very easy. We can specify one or more tasks as arguments for gulp.
+
+`gulp <task1> [...]`.
+
+```sh
+$ gulp Awesome
+[19:14:23] Using gulpfile c:\sameeri\Code-gulp\gulpfile.js
+[19:14:23] Starting 'Awesome'...
+Taking gulp awesomeness in steps!
+[19:14:23] Finished 'Awesome' after 195 μs
+
+sameeri@SMARRYBOYINA /c/sameeri/Code-gulp (start)
+$ gulp Awesome default
+[19:14:35] Using gulpfile c:\sameeri\Code-gulp\gulpfile.js
+[19:14:35] Starting 'Awesome'...
+Taking gulp awesomeness in steps!
+[19:14:35] Finished 'Awesome' after 177 μs
+[19:14:35] Starting 'default'...
+This is default. I am important for gulp tried to find me if you don't specify a task!
+[19:14:35] Finished 'default' after 102 μs
+```
