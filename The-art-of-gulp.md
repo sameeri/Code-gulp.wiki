@@ -454,6 +454,23 @@ Going forward with our code, we shall try to avoid anonymous functions, have a p
 
 Let us continue in our pursuit of gulp glory and come with a sample build process.
 
+Let's say we are working with JS, and our project is an API, using some popular framework such as `hapi` or `express`.
+
+We would probably like to do the following:
+
+* Run JSHint on source and test files `jshint`
+* Run unit tests `mocha`
+* Run integration tests 'cucumber-js`
+* Run code coverage analysis `istanbul`
+* Run code complexity analysis using something like `plato`
+* Generate API Docs
+* Deploy to a server.
+
+Also, let's say we have different environments, such as `develop`, `staging` and `production`. 
+
+Although an API runs on a server and we don't need to minify JS code, in a web app, for instance we would like to minify JS code that gets sent to the browser. The point to be understood is for different environments, we might want to run different set of tasks!
+
+
 
 
 #### src and dest
