@@ -564,6 +564,9 @@ gulp.task('default', ['build:develop']);
 * We have also set up the dev run as our default task so when someone says gulp, it runs develop build.
 * Each task could be also further pulled into it's own file thus creating a library of tasks that are reusable across multiple projects.
 
+
+Now, we can run the staging build,  for instance.
+
 ```sh
 $ gulp build:staging
 [10:34:54] Using gulpfile c:\sameeri\Code-gulp\gulpfile.js
