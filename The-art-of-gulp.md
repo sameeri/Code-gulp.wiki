@@ -434,9 +434,23 @@ We have amazing gauc ready for you!
 [21:14:40] Finished 'Recipe' after 16 ms                           
                                                                    
 ```
-Nice!  Let's look at another example.
+Nice! 
 
-#### Example 2: A sample BUILD process
+We don't care if the ingredients are prepared in a specific order. They can happen in parallel, or however it is convenient. The same with extras. The only thing that we know is only after getting everything ready, we can mash them up. So there is a dependency on task execution order.
+
+#### The importance of having clean code
+
+gulp is a build tool that uses `code` to specify the tasks of a build process. The creators of the tool, [We are fractal](http://wearefractal.com) found it very difficult to work with grunt's configuration, so they created gulp.
+
+Since gulpfile contains code, it should be treated with the same respect as your production code. Maybe, even more so, because it defines your process and the way you do things.
+
+Having clean code is necessary as [code is for people](http://www.whack-whack.info/2015/03/code-is-for-people.html).
+
+> Programs are meant to be read by humans and only incidentally for computers to execute. — Donald Knuth
+
+Going forward with our code, we shall try to avoid anonymous functions, have a pattern in place and things like that!
+
+#### Example 2: A sample Build process
 
 
 
