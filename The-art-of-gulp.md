@@ -274,3 +274,8 @@ $ gulp -T
 [19:16:38] ├── default
 [19:16:38] └── Awesome
 ```
+
+#### src and dest
+
+
+#### Streams, Vinylfs 
