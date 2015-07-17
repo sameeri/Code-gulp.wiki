@@ -206,11 +206,21 @@ To define/create a task in gulp is very easy. Use the `task` api.
 
 ```js
 gulp.task('default', function doSomething(){
-  console.log('This is default. I am important for gulp tried to find me if you don't specify a task!');
+  console.log("This is default. I am important for gulp tried to find me if you don't specify a task!");
 }
 ```
 
 Task api let's you define a task by giving it a name and specifying a callback function.
 The function tells gulp what to do when it executes that task.
 
+Now when we run gulp it find a "default task" and it executes it.
 
+Add another task.
+
+```js
+gulp.task('Awesome', function doSomething(){
+  console.log('Taking gulp awesomeness in steps!');
+}
+```
+
+We can run this
