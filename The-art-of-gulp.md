@@ -177,13 +177,13 @@ gulp - constructor prototype { task: [Function],
 
 As we have seen, gulp has a pretty simple API.
 
-|API Method|
-|----------|
-|task|
-|run|
-|src|
-|dest|
-|watch|
+|API Method|API Docs reference|
+|----------|----------------|
+|task|https://github.com/gulpjs/gulp/blob/master/docs/API.md#gulptaskname-deps-fn|
+|run||
+|src|https://github.com/gulpjs/gulp/blob/master/docs/API.md#gulpsrcglobs-options|
+|dest|https://github.com/gulpjs/gulp/blob/master/docs/API.md#gulpdestpath-options|
+|watch|https://github.com/gulpjs/gulp/blob/master/docs/API.md#gulpwatchglob--opts-tasks-or-gulpwatchglob--opts-cb|
 
 That is all. 
 
