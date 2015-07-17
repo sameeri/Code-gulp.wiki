@@ -468,9 +468,148 @@ We would probably like to do the following:
 
 Also, let's say we have different environments, such as `develop`, `staging` and `production`. 
 
-Although an API runs on a server and we don't need to minify JS code, in a web app, for instance we would like to minify JS code that gets sent to the browser. The point to be understood is for different environments, we might want to run different set of tasks!
+Although an API runs on a server and we don't need to minify JS code, in a web app, for instance we would like to minify JS code that gets sent to the browser. The point to be taken home is for different environments, we might want to run different set of tasks!
+
+```js
+var gulp = require('gulp');
+var gutil = require('gulp-util');
+var runSequence = require('run-sequence');
 
 
+function runStaticCodeAnalysis(){
+    console.log('Run JShint on all the JS files, code & tests');
+    console.log('All our code will look consistent, hopefully!');
+}
+
+function runUnitTests(){
+    console.log('Mocha/Jasmine');
+    console.log('Code should have unit tests! Make sure that all tests pass');
+}
+
+function runIntegrationTests(){
+    console.log('Hopefully Cucumber.js');
+    console.log('Since we develop features, our Specs should have tests and they should pass');
+}
+
+function coverageMetrics(){
+    console.log('Istanbul');
+    console.log('With code coverage, what code is covered with our unit tests and what is not.');
+}
+
+function runComplexityAnalysis(){
+    console.log('plato');
+    console.log('With code complexity, we shall see how well we"ve written code');
+}
+
+function minify(){
+    console.log('jsminify');
+    console.log('Let"s say this is a build file for a library! We would need two versions. Development. Production. Production should have minified JS');
+}
+
+function deploy(){
+     console.log('Deployment mechanisms');
+     console.log('Deploy to whereever! CDNs maybe?');
+}
+
+function generateApiDocumentation(){
+    console.log('Some doc generator');
+    console.log('Everyone loves our library. Give them good docs for API Usage!');
+}
+
+function runDevBuild(){
+    gutil.log('Running DEV build');
+    runSequence('Static Code Analysis', 'Unit Tests', 'Integration Tests', 'Coverage', 'Complexity Ananlysis', 'Generate Documentation', 'Deploy');
+}
+
+
+function runStagingBuild(){
+    gutil.log('Running STAGING build');
+    runSequence('Static Code Analysis', 'Unit Tests', 'Integration Tests', 'Coverage', 'Complexity Ananlysis', 'Generate Documentation', 'Minification', 'Deploy');
+}
+
+
+function runProductionBuild(){
+    gutil.log('Running PRODUCTION build');
+    runSequence('Static Code Analysis', 'Unit Tests', 'Integration Tests', 'Coverage', 'Complexity Ananlysis', 'Generate Documentation', 'Minification', 'Deploy');
+}
+
+gulp.task('Static Code Analysis', runStaticCodeAnalysis);
+
+gulp.task('Unit Tests', runUnitTests);
+
+gulp.task('Integration Tests', runIntegrationTests);
+
+gulp.task('Coverage', coverageMetrics);
+
+gulp.task('Complexity Ananlysis', runComplexityAnalysis);
+
+gulp.task('Minification', minify);
+
+gulp.task('Generate Documentation', generateApiDocumentation);
+
+gulp.task('Deploy', deploy);
+
+gulp.task('build:develop', runDevBuild);
+
+gulp.task('build:staging', runStagingBuild);
+
+gulp.task('build:production', runProductionBuild);
+
+gulp.task('default', ['build:develop']);
+```
+
+* We have rearranged our code unlike the gaucamole code. 
+* All our functions are pulled out to the top, and all our tasks are single line definitions now. 
+* We have also sort of `namespaced` our builds as `build:dev` and so on.
+* We have also set up the dev run as our default task so when someone says gulp, it runs develop build.
+* Each task could be also further pulled into it's own file thus creating a library of tasks that are reusable across multiple projects.
+
+```sh
+$ gulp build:staging
+[10:34:54] Using gulpfile c:\sameeri\Code-gulp\gulpfile.js
+[10:34:54] Starting 'build:staging'...
+[10:34:54] Running STAGING build
+[10:34:54] Starting 'Static Code Analysis'...
+Run JShint on all the JS files, code & tests
+All our code will look consistent, hopefully!
+[10:34:54] Finished 'Static Code Analysis' after 261 μs
+[10:34:54] Starting 'Unit Tests'...
+Mocha/Jasmine
+Code should have unit tests! Make sure that all tests pass
+[10:34:54] Finished 'Unit Tests' after 198 μs
+[10:34:54] Starting 'Integration Tests'...
+Hopefully Cucumber.js
+Since we develop features, our Specs should have tests and they should pass
+[10:34:54] Finished 'Integration Tests' after 183 μs
+[10:34:54] Starting 'Coverage'...
+Istanbul
+With code coverage, what code is covered with our unit tests and what is not.
+[10:34:54] Finished 'Coverage' after 192 μs
+[10:34:54] Starting 'Complexity Ananlysis'...
+plato
+With code complexity, we shall see how well we"ve written code
+[10:34:54] Finished 'Complexity Ananlysis' after 174 μs
+[10:34:54] Starting 'Generate Documentation'...
+Some doc generator
+Everyone loves our library. Give them good docs for API Usage!
+[10:34:54] Finished 'Generate Documentation' after 175 μs
+[10:34:54] Starting 'Minification'...
+jsminify
+Let"s say this is a build file for a library! We would need two versions. Development. Production. Production should have minified JS
+[10:34:54] Finished 'Minification' after 244 μs
+[10:34:54] Starting 'Deploy'...
+Deployment mechanisms
+Deploy to whereever! CDNs maybe?
+[10:34:54] Finished 'Deploy' after 181 μs
+[10:34:54] Finished 'build:staging' after 14 ms
+```
+
+NOTE: We could have more tasks in our process, like: 
+
+* Cleaning up environment (remove node modules, cache clean)
+* Setting up the environment
+
+defined, which are common and valuable.
 
 
 #### src and dest
