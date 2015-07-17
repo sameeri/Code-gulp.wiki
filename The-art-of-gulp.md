@@ -452,9 +452,14 @@ Going forward with our code, we shall try to avoid anonymous functions, have a p
 
 #### Example 2: A sample Build process
 
+Let us continue in our pursuit of gulp glory and come with a sample build process.
+
 
 
 #### src and dest
 
+So far we have created tasks, and have looked at task dependencies, execution order.  In all our tasks, we have only used console.log to observe task execution. We have not done anything useful, or productive. 
+
+We should move on to the next two api methods on gulp. `src` and `dest`. These are very powerful, the meat of gulp, and bring to us many concepts.
 
 #### Streams, Vinylfs 
