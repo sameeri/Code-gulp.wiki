@@ -255,3 +255,22 @@ Taking gulp awesomeness in steps!
 This is default. I am important for gulp tried to find me if you don't specify a task!
 [19:14:35] Finished 'default' after 102 μs
 ```
+#### gulp CLI switches
+
+|switch|behavior|
+|------|--------|
+|--version, -v| Display version info|
+|--tasks -T|Displays available tasks|
+
+```sh
+$ gulp --version
+[19:16:32] CLI version 3.9.0
+[19:16:32] Local version 3.9.0
+
+sameeri@SMARRYBOYINA /c/sameeri/Code-gulp (start)
+$ gulp -T
+[19:16:38] Using gulpfile c:\sameeri\Code-gulp\gulpfile.js
+[19:16:38] Tasks for c:\sameeri\Code-gulp\gulpfile.js
+[19:16:38] ├── default
+[19:16:38] └── Awesome
+```
