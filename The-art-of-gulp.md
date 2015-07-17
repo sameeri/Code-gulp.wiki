@@ -436,7 +436,7 @@ We have amazing gauc ready for you!
 ```
 Nice! 
 
-We don't care if the ingredients are prepared in a specific order. They can happen in parallel, or however it is convenient. The same with extras. The only thing that we know is only after getting everything ready, we can mash them up. So there is a dependency on task execution order.
+We don't care if the ingredients are prepared in a specific order. They can happen in parallel, or however it is convenient. The same with extras. The only thing that we know is only after getting everything ready, we can mash them up. So there is a requirement on task execution order here. 
 
 #### The importance of having clean code
 
