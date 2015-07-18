@@ -305,6 +305,19 @@ Running task A runs B, C, D, and E. It's gauranteed that B runs first. After it 
 
 Also, we can pass in a callback to runSequence, to do something after everything finishes. Quite handy!
 
+What if we want to depend on some task(s), and then do something?
+
+It's simple, we can use the task API to pass in a callback after we mention the dependent tasks.
+
+```js
+gulp.task('A', 'B', function(callback) {
+  runSequence('B',
+              ['C', 'D'],
+              'E',
+              callback);
+});
+```
+
 Let's take a look at a couple of examples.
 
 #### Example 1 : Holy Gaucamoly!
