@@ -674,5 +674,10 @@ gulp.task('default', function (){
 });
 ```
 
-#### Streams, Vinylfs 
+#### Streams, Piping
 
+#### Node Streams
+
+#### Vinylfs, Vinyl
+
+The fractal guys have created a system around [node streams](https://nodejs.org/api/stream.html). That of [vinyl file streams](https://github.com/wearefractal/vinyl-fs). These return a set of special virtual file objects called [vinyl](https://github.com/wearefractal/vinyl).
