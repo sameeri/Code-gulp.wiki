@@ -674,7 +674,13 @@ gulp.task('default', function (){
 });
 ```
 
+When we run gulp, it runs our default task and writes the package.json file to the build folder. 
+
+There's a new method being used here, `pipe`. This brings us to two important concepts. Streams and Pipes.
+
 #### Streams, Piping
+
+
 
 #### Node Streams
 
