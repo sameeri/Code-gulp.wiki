@@ -632,6 +632,47 @@ defined, which are common and valuable.
 
 So far we have created tasks, and have looked at task dependencies, execution order.  In all our tasks, we have only used console.log to observe task execution. We have not done anything useful, or productive. 
 
-We should move on to the next two api methods on gulp. `src` and `dest`. These are very powerful, the meat of gulp, and bring to us many concepts.
+We should move on to the next two api methods on gulp. [src](https://github.com/gulpjs/gulp/blob/master/docs/API.md#gulpsrcglobs-options) and [dest](https://github.com/gulpjs/gulp/blob/master/docs/API.md#gulpdestpath-options). These are very powerful, the meat of gulp, and bring to us many concepts.
+
+Looking at gulp's source again,
+
+```js
+var vfs = require('vinyl-fs');
+
+Gulp.prototype.src = vfs.src;
+Gulp.prototype.dest = vfs.dest;
+```
+
+the `src` and `dest` methods are just referencing the `vinyl-fs` module's src and dest methods. We will get back to vinyl-fs in a bit here, but first, let's use the methods exported from it.
+
+|api method|params|type|
+|----------|------|----|
+|src|glob(s), [options]|String, Array|
+|dest|path|string|
+
+#### What is a glob?
+
+The [glob](https://en.wikipedia.org/wiki/Glob_(programming)) concept comes from the Unix world. 
+The initial versions of Unix made available a command called glob, and also a function glob() in the shell programming domain. This was a way of expressing patterns. This is a very powerful technique.
+
+Environments like shells, and language libraries support globs and pattern matching. 
+
+In the JS & the node world, there exists such a library for globbing support. [node-glob](https://github.com/isaacs/node-glob).
+
+#### Reading and Writing using src, dest
+
+As the name suggests, the src method takes in globs and gets the files, and the dest method writes to the path specified. If the folder doesn't exist it tries to create the folder.
+
+We shall try to take the package.json and write it to a build folder.
+
+```js
+var gulp = require('gulp');
+
+gulp.task('default', function (){
+      gulp.src('package.json')
+          .pipe(gulp.dest('build');
+});
+```
 
 #### Streams, Vinylfs 
+
