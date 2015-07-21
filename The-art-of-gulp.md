@@ -708,6 +708,17 @@ If you are creating something on your own and are trying to make a stream availa
 
 When working with streams, it's important to understand the events that get generated. For example, a readable stream emits `data` and `end` events indicating that data is available and all data has been fetched.
 
+Streams operate on Buffers, Strings but can also operate on JavaScript Objects in [Object mode](https://nodejs.org/api/stream.html#stream_object_mode)
+
+#### through, through2
+
+[through](https://github.com/dominictarr/through) is a wrapper module over the node's stream module.
+
+[through2](https://github.com/rvagg/through2) is inspired by through and is made available for [streams 2](http://blog.nodejs.org/2012/12/20/streams2/)
+
+These modules make it easier to create streams.
+
 #### Vinylfs, Vinyl
 
-The fractal guys have created a system around [node streams](https://nodejs.org/api/stream.html). That of [vinyl file streams](https://github.com/wearefractal/vinyl-fs). These return a set of special virtual file objects called [vinyl](https://github.com/wearefractal/vinyl).
+The fractal guys have created their own streams. These are called [vinyl file streams](https://github.com/wearefractal/vinyl-fs). They are streams the operate in object mode. They consume and return a set of special virtual file objects called [vinyl](https://github.com/wearefractal/vinyl).
+
