@@ -682,9 +682,31 @@ There's a new method being used here, `pipe`. This brings us to two important co
 
 #### Streams, Piping
 
+[Streams](https://en.wikipedia.org/wiki/Stream_(computing)), Stream libraries and APIs in languages, and [Piping](https://en.wikipedia.org/wiki/Pipeline_(Unix)) are not new concepts at all. They stem from the Unix philosophy and are seen in action in [filter programs @ the termial](https://en.wikipedia.org/wiki/Filter_(software)#Unix).
 
+Streams deal with data. They make data available in chunks when available instead of waiting for the complete set. They offer an abstraction over different data sources such as Files, I/O, Network etc.
+Programs deal with reading from and writing to streams. When you send data through such a set of programs, you are piping. You can form a pipeline by sending streaming data through such a set of programs by chaining them together. 
+
+Every programming language that supports streams might have the notion/api of a pipe(). This method is usually available to make data available to the next module that deals with stream data.
+
+File Streams, I/O streams and Network streams are usually supported in many programming languages. 
 
 #### Node Streams
+
+Node also has the support of [Streams](https://nodejs.org/api/stream.html).  A stream is an abstract interface implemented by various objects in Node. You can require the `stream` module when creating your own streams and based on the stream type you want to create, implement the methods and emit the right events. All streams are instances of the [EventEmitter](https://nodejs.org/api/events.html#events_class_events_eventemitter) class in Node.
+
+There are 4 types of streams in Node.
+
+* Readable
+* Writable
+* Duplex (Readable, Writable)
+* Transform (Duplex streams that manipulate data before sending it out)
+
+It's important to realize that when you work with an existing streams such as the request, response objects of the http server, you are a `consumer` of the streams.
+
+If you are creating something on your own and are trying to make a stream available to users, then your are a `stream implementor`.
+
+When working with streams, it's important to understand the events that get generated. For example, a readable stream emits `data` and `end` events indicating that data is available and all data has been fetched.
 
 #### Vinylfs, Vinyl
 
