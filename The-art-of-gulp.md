@@ -710,6 +710,8 @@ When working with streams, it's important to understand the events that get gene
 
 Streams operate on Buffers, Strings but can also operate on JavaScript Objects in [Object mode](https://nodejs.org/api/stream.html#stream_object_mode)
 
+A great resource for working node streams is the [Stream Handbook](https://github.com/substack/stream-handbook)
+
 #### through, through2
 
 [through](https://github.com/dominictarr/through) is a wrapper module over the node's stream module.
@@ -718,7 +720,39 @@ Streams operate on Buffers, Strings but can also operate on JavaScript Objects i
 
 These modules make it easier to create streams.
 
-#### Vinylfs, Vinyl
+#### Vinyl, Vinyl-fs
 
-The fractal guys have created their own streams. These are called [vinyl file streams](https://github.com/wearefractal/vinyl-fs). They are streams the operate in object mode. They consume and return a set of special virtual file objects called [vinyl](https://github.com/wearefractal/vinyl).
+The fractal guys have created a couple of concepts. [Vinyl objects](https://github.com/wearefractal/vinyl) that describe files. And an adapter over the file system called [vinyl-fs][https://github.com/wearefractal/vinyl-fs].
+
+There are 3 methods exposed via vinyl-fs. These are `src`, `dest` and `watch`.
+
+The [src method](https://github.com/wearefractal/vinyl-fs/blob/master/lib/src/index.js) takes in glob(s) and uses through2, [glob-stream](https://github.com/wearefractal/glob-stream) to create streams the operate in object mode and return them. They return the object stream.
+
+The [dest method](https://github.com/wearefractal/vinyl-fs/blob/master/lib/dest/index.js) takes in a path. Writes actual files to the path, and also returns the stream.
+
+gulp exposes the vinyl-fs src, dest and watch methods with the same names.
+
+#### gulp-plugins
+
+Coming back to our code example, using the src, dest methods, we can deal with actual files and use them in a pipe line.
+
+```js
+gulp.src(globs)
+    .pipe(gulp.dest(path));
+```
+
+The beauty of gulp lies in it's ability to work with files as streams. Since we are always dealing with streams, we can write small programs that operate on these streams and take some action and pass it along to another program.
+
+These programs can be anything. It's up to our imagination. The only constraint is they they operate on vinyl file object streams. They should take in and send out these objects, that's all.
+
+In the gulp ecosystem, these programs are called [gulp-plugins](https://github.com/gulpjs/gulp/blob/master/docs/writing-a-plugin/README.md). A catalog of plugins based on necessity can be found in the [gulp-plugin registry](http://gulpjs.com/plugins/)
+
+All these plugins are programs. They deal with streams. They deal with streams in object mode. That of vinyl file objects. As simple as that. They are [transform streams](https://nodejs.org/api/stream.html#stream_class_stream_transform_1). That is they are both readable & writable.
+
+We can get a lot of insight from these two amazing resources on how to write gulp plugins.
+
+* [sindresorhus' gulp plugins](https://github.com/search?q=%40sindresorhus+gulp-)
+* [Fractal's gulp plugins](https://github.com/search?q=%40wearefractal+gulp-)
+
+#### Working with gulp plugins
 
