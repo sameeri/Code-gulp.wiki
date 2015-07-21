@@ -60,6 +60,8 @@ At the end of the day, it's important to have a build process, have it automated
 
 gulp, rake, grunt.. are essentially `task runners`. They let you define `tasks`. And when you invoke build tool specifying what task to run, it runs the task for you. Also, it's not essential that you have a complete build process. It can be simple tasks that would help you in your everyday work to do things more smoothly, to set up a workflow. The essence of task runners is to help you `automate`.
 
+For example, a scaffolding utility [slush](http://slushjs.github.io/#/) has been written that uses the power of gulp. It's outside the realm of a build process.
+
 A simple task could be to run your unit tests. You would go and define such a task. You would say in the task, go find my tests here, and run them using my favorite test runner/framework. This task may be then invoked by itself, or may find itself being a `step` in a complete build process.
 
 #### Getting started with gulp
