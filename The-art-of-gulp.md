@@ -754,5 +754,95 @@ We can get a lot of insight from these two amazing resources on how to write gul
 * [sindresorhus' gulp plugins](https://github.com/search?q=%40sindresorhus+gulp-)
 * [Fractal's gulp plugins](https://github.com/search?q=%40wearefractal+gulp-)
 
-#### Working with gulp plugins
+#### Using gulp plugins
 
+> Given a set of files, we do something with them and then pass them along.  - gulp plugins
+
+Using gulp plugins is a simple affair. They fit as building blocks of a gulp pipeline. 
+
+```js
+gulp.task('blah', function (){
+var globs = '*.js'; //some glob pattern
+var temp = 'temp'; //some intermediary path
+var path = 'build'; //some path to write to
+gulp.src(globs)
+    .pipe(gulp-plugin1())
+    .pipe(gulp-plugin2())
+    .pipe(gulp-plugin3())
+    .dest(temp)
+    .pipe(gulp-plugin4())
+    .dest(path);
+});
+```
+
+Since every gulp plugin works with vinyl file object streams, we can pipe these together, to do something useful.
+This is a powerful technique. Imagine a conveyor belt. You pass the same thing a little modified in each stage. Each gulp plugin is designed to do that. Be `Single responsible` They can fit together and files flow through them. 
+
+Let us see a couple of examples from the [sample gulpfile in gulp docs](https://github.com/gulpjs/gulp#sample-gulpfilejs).
+
+```js
+var imagemin = require('gulp-imagemin');
+var paths = {
+  scripts: ['client/js/**/*.coffee', '!client/external/**/*.coffee'],
+  images: 'client/img/**/*'
+};
+
+// Copy all static images
+gulp.task('images', ['clean'], function() {
+  return gulp.src(paths.images)
+    // Pass in options to the task
+    .pipe(imagemin({optimizationLevel: 5}))
+    .pipe(gulp.dest('build/img'));
+});
+```
+
+The above example takes in some image files and runs it through an image minification plugin, gulp-imagemin.
+
+```js
+var coffee = require('gulp-coffee');
+var concat = require('gulp-concat');
+var uglify = require('gulp-uglify');
+var sourcemaps = require('gulp-sourcemaps');
+
+gulp.task('scripts', ['clean'], function() {
+  // Minify and copy all JavaScript (except vendor scripts)
+  // with sourcemaps all the way down
+  return gulp.src(paths.scripts)
+    .pipe(sourcemaps.init())
+      .pipe(coffee())
+      .pipe(uglify())
+      .pipe(concat('all.min.js'))
+    .pipe(sourcemaps.write())
+    .pipe(gulp.dest('build/js'));
+});
+```
+
+This example uses a set of plugins and forms a pipeline. All the JavaScript files are first initialized with sourcemaps, and then sent through the gulp-coffee plugin, then minified using gulp-uglify and written to one single file. This file is written to the build/js folder using the dest api.
+
+#### Using gulp plugins inside tasks
+
+We should keep build tasks simple and make them do one thing. So it's good if we depend on one plugin to do this. For example, we should have a task for running `jshint` on all the source, test files. We should have one task for running tests. Keeping tasks single responsible makes it easy to work with them and also set up a well defined build process. We could collect a set of such tasks and keep them in a library and reuse them as needed. :)
+
+Saying all that, it all depends on the task at hand. The task might need to depend on multiple plugins and make use of the powerful pipeline technique.
+
+Sometimes, our task at hand might be so simple, that we do not even need to depend on gulp plugins. We could just node modules to In fact, a gulp task needs to exist if it does file transforms. Deleting a build folder does not need a gulp-plugin. We can depend on a node module to do that.
+
+#### Creating a library of reusable gulp tasks
+
+We can create a library of reusable tasks to be used whenever we need them. A lot of such libraries can be found on npm. We could form a collection of common tasks.
+
+A most common task in JavaScript applications is to run them through a linter. Let's go ahead and create such a task. We can depend on the [gulp-jshint](https://www.npmjs.com/package/gulp-jshint) plugin to do this.
+
+```js
+var gulp = require('gulp');
+var jshint = require('gulp-jshint');
+
+var globs = 'src/*/*js';
+
+function jsHint(){
+ return gulp.src(globs)
+    .pipe(jshint()); 
+ }
+}
+gulp.task('jshint', jsHint);
+```  
