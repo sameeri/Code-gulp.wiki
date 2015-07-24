@@ -684,6 +684,8 @@ There's a new method being used here, `pipe`. This brings us to two important co
 
 #### Streams, Piping
 
+> gulp is the `streaming` build system y'all.
+
 [Streams](https://en.wikipedia.org/wiki/Stream_(computing)), Stream libraries and APIs in languages, and [Piping](https://en.wikipedia.org/wiki/Pipeline_(Unix)) are not new concepts at all. They stem from the Unix philosophy and are seen in action in [filter programs @ the termial](https://en.wikipedia.org/wiki/Filter_(software)#Unix).
 
 Streams deal with data. They make data available in chunks when available instead of waiting for the complete set. They offer an abstraction over different data sources such as Files, I/O, Network etc.
