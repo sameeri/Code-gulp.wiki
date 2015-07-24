@@ -835,6 +835,8 @@ Sometimes, our task at hand might be so simple, that we do not even need to depe
 
 We can create a library of reusable tasks to be used whenever we need them. A lot of such libraries can be found on npm. We could form a collection of common tasks.
 
+#### Example 1: jsHint
+
 A most common task in JavaScript applications is to run them through a linter. Let's go ahead and create such a task. We can depend on the [gulp-jshint](https://www.npmjs.com/package/gulp-jshint) plugin to do this.
 
 ```js
@@ -850,3 +852,27 @@ function jsHint(){
 }
 gulp.task('jshint', jsHint);
 ```  
+
+#### Example 2: Running Mocha based tests
+
+[Mocha](http://mochajs.org/) is a great unit testing framework that runs on Node and in the browser. Given your practices, unit tests and automating their runs might be essential.
+
+[gulp-mocha](https://github.com/sindresorhus/gulp-mocha) is the gulp plugin we would like to use. 
+
+```js
+var gulp = require('gulp');
+var mocha = require('gulp-mocha');
+
+gulp.task('tests', function () {
+    return gulp.src('tests/**/*.js', {read: false})
+        .pipe(mocha({reporter: 'nyan'}));
+});
+```
+
+Pretty simple. Also, the gulp-mocha plugin has ways to pass in options.
+
+#### The `watch` api
+
+
+#### Writing a gulp plugin
+
