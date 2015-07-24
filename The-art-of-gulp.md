@@ -264,6 +264,8 @@ This is default. I am important for gulp tried to find me if you don't specify a
 |--version, -v| Display version info|
 |--tasks, -T|Displays available tasks|
 
+These are the most useful ones. There are [others](https://github.com/gulpjs/gulp/blob/master/docs/CLI.md)
+
 ```sh
 $ gulp --version
 [19:16:32] CLI version 3.9.0
