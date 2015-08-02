@@ -43,6 +43,8 @@ We shall use gulp and learn about it..
 * [Node Streams](https://nodejs.org/api/stream.html)
 * [The Stream Handbook](https://github.com/substack/stream-handbook)
 
-
 #### Resources
 * [Gulp Plugins](http://gulpjs.com/plugins/)
+
+#### Good Reads
+* http://ponyfoo.com/articles/my-first-gulp-adventure
