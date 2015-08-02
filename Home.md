@@ -12,7 +12,7 @@ We shall use gulp and learn about it..
 * [Getting started with gulp](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#getting-started-with-gulp)
 * [Creating gulp tasks](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#creating-gulp-tasks)
 * [gulp's API](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#gulp-api)
-* [gulp- An Orchestrator wrapper](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#gulp-as-a-wrapper-over-orchestrator)
+* [gulp - An Orchestrator wrapper](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#gulp-as-a-wrapper-over-orchestrator)
 * [Task Creation - Using gulp.task](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#gulp-as-a-wrapper-over-orchestrator)
 * [Running gulp tasks](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#running-tasks)
 * [Useful gulp CLI switches](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#gulp-cli-switches)
@@ -38,7 +38,7 @@ We shall use gulp and learn about it..
 * [gulp CLI - Internals](https://github.com/sameeri/Code-gulp/wiki/The-art-of-gulp#gulp-CLI-Internals)
 
 #### References
-
+* [gulp docs](https://github.com/gulpjs/gulp/blob/master/docs/README.md)
 * [gulp - Vision, History, Future](https://medium.com/@contrahacks/gulp-3828e8126466)
 * [Node Streams](https://nodejs.org/api/stream.html)
 * [The Stream Handbook](https://github.com/substack/stream-handbook)
