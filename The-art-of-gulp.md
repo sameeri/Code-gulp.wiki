@@ -322,6 +322,9 @@ gulp.task('A', 'B', function(callback) {
 });
 ```
 
+###### Reference
+* https://github.com/gulpjs/gulp/issues/96
+
 Let's take a look at a couple of examples.
 
 #### Example 1 : Holy Gaucamoly!
@@ -875,4 +878,3 @@ Pretty simple. Also, the gulp-mocha plugin has ways to pass in options.
 
 
 #### Writing a gulp plugin
-
