@@ -40,11 +40,16 @@ We shall use gulp and learn about it..
 #### References
 * [gulp docs](https://github.com/gulpjs/gulp/blob/master/docs/README.md)
 * [gulp - Vision, History, Future](https://medium.com/@contrahacks/gulp-3828e8126466)
+* [Why was gulp built?](http://slides.com/contra/gulp#/)
 * [Node Streams](https://nodejs.org/api/stream.html)
 * [The Stream Handbook](https://github.com/substack/stream-handbook)
 
 #### Resources
 * [Gulp Plugins](http://gulpjs.com/plugins/)
+* [Recipes - Common things you might want to do](https://github.com/gulpjs/gulp/tree/master/docs/recipes)
+* [gulp cheatsheet - with examples](https://github.com/osscafe/gulp-cheatsheet)
+* [Get started with gulp - videos](https://www.youtube.com/playlist?list=PLRk95HPmOM6PN-G1xyKj9q6ap_dc9Yckm)
 
 #### Good Reads
+* http://www.smashingmagazine.com/2014/06/building-with-gulp/
 * http://ponyfoo.com/articles/my-first-gulp-adventure
