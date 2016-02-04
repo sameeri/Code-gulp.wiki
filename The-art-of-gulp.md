@@ -6,11 +6,13 @@
 
 If you have ever worked with statically compiled languages, you might have encountered a step after writing your code. That of `compilation`. Code when it is compiled gets to a binary code format, whether it's directly machine code or some intermediate code. And then your program would be available for use. 
 
-This was originally what would mean to say : to build - compile the source code of the project and get it to make ready for use! Building was then synonymous to 'is it compiling?'. Programs in the olden days, would just run on the same machine, either as `Console` or `Graphical` interfaces. Over the years different `kinds` of apps, some that run inside a browser(web apps.), others that run on mobile devices etc, programs that run inside appliances, have surfaced. Also, with different kinds of process and practice improvements, the notion of a build process, has become very important in an application's development process and to organizations in general. This includes open source projects. The `state` of the project's build is a crucial aspect. Many organizations expose to the world, their projects `build status`.
+This was originally what would mean to say : to build - compile the source code of the project and get it to make ready for use! Building was then synonymous to 'is it compiling?'. Programs in the olden days, would just run on the same machine, either as `Console` or `Graphical` interfaces. But then, additional steps such as packaging the application exist.
+
+Over the years different `kinds` of apps, some that run inside a browser(web apps.), others that run on mobile devices etc, programs that run inside appliances, have surfaced. Also, with different kinds of process and practices, (such as test driven development, feature driven development, automated user tests..), technology improvements(cloud services), the notion of a build process, has become very important in an application's development process and to organizations in general. This includes open source projects. Open source projects have the ability to let the community contribute to their project. A well defined build process helps the contributor. The `state` of the project's build is a crucial aspect. Many organizations expose to the world, their projects `build status`. 
 
 > Loosely defined, a `build process` is a series of tasks that run to do different things like compilation, running tests, deployment etc. This process varies for each project and is defined by the individual/team.
 
-The process can usually be [automated](https://en.wikipedia.org/wiki/Build_automation). Build tools let you define these steps of a build process, and help you execute them.
+The process can usually be [automated](https://en.wikipedia.org/wiki/Build_automation). Build tools let you define these steps of a build process, and help you execute them. How you define a step, is an implementation detail of the build tool.
 
 Two software principles come into play when you talk about build processes and build automation.
 
@@ -20,11 +22,11 @@ Two software principles come into play when you talk about build processes and b
 
 These are best practices that a software team would follow. 
 
-* A build process would be defined and setup using a build tool. This depends on the application in development. For example, for a web app, one might want to do a JSHint, minify JS, optimize resources etc.
+* A build process would be defined and setup using a build tool. This depends on the application in development. For example, for a web app, one might want to do a JSHint, minify JS, optimize static resources such as images etc. The practice of optimizing various resources, minimizing the number of http calls is a relatively new thing to the web development community and has been prescribed by [Steve Souders]() & his performance team at Yahoo. Steve now works for Google and [they discuss web performance exclusively here](https://developers.google.com/web/fundamentals/performance). 
 * Build types such as `development`, `staging`, `production` might be setup differently and maybe different for the same kind of step. For instance, the deployment step in a build process would probably deploy to different servers.
-* A [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) environment is setup so that anyone in the team or organization knows the status of a build.
+* A [Continuous Integration](https://en.wikipedia.org/wiki/Continuous_integration) environment is setup so that anyone in the team or organization knows the status of a build. The CI server generates a report of the builds.
 
-Things that tend to get automated in the JS world:
+Since we are in the context of `gulp`, it would be nice to have an idea of what things tend to get automated in the JS world:
 
 * JS hint
 * Unit tests
@@ -34,6 +36,8 @@ Things that tend to get automated in the JS world:
 * Coverage analysis
 * Code complexity
 * Deployment
+
+These are routine and are applicable to all kinds of projects.
 
 In the case of web apps, 
 
