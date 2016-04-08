@@ -62,7 +62,7 @@ At the end of the day, it's important to have a build process, have it automated
 
 If you spend some time around the gulp project, you might run into this interesting issue. 
  
-* [Who uses gulp?](https://github.com/gulpjs/gulp/issues/540)
+* https://github.com/gulpjs/gulp/issues/540
 
 #### Tasks and Task Runners
 
