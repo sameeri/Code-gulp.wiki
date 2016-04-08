@@ -160,7 +160,7 @@ function Gulp() {
 }
 util.inherits(Gulp, Orchestrator);
 
-\\somewhere at the bottom of the file
+//somewhere at the bottom of the file
 var inst = new Gulp();
 module.exports = inst;
 ```
