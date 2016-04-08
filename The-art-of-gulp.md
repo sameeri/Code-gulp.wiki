@@ -58,6 +58,12 @@ Some people prefer code. Some people prefer configuration.
 
 At the end of the day, it's important to have a build process, have it automated using a tool of the team's choice.
 
+#### Who uses gulp?
+
+If you spend some time around the gulp project, you might run into this interesting issue. 
+ 
+* [Who uses gulp?](https://github.com/gulpjs/gulp/issues/540)
+
 #### Tasks and Task Runners
 
 `Tasks` are a common find in the vocabulary of build tools. A `task` specifies a step or a series of steps. Tasks are defined and a build tool is coded/configured to run tasks in a certain way!
