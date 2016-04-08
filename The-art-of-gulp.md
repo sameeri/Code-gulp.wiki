@@ -1,6 +1,6 @@
 #### What is gulp?
 
-[gulp](http://gulpjs.com/) is a build tool. Just like [rake](https://github.com/ruby/rake) is for the ruby community, [MSBuild](https://github.com/Microsoft/msbuild) is for .NET world. If you have heard of make, [ant](http://ant.apache.org/), then you can imagine gulp in the same line of [build automation tools](https://en.wikipedia.org/wiki/List_of_build_automation_software).
+[gulp](http://gulpjs.com/) is a build tool. Just like [rake](https://github.com/ruby/rake) is for the ruby community, [MSBuild](https://github.com/Microsoft/msbuild) is for .NET world. If you have heard of [make](https://www.gnu.org/software/make/), [ant](http://ant.apache.org/), then you can imagine gulp in the same line of [build automation tools](https://en.wikipedia.org/wiki/List_of_build_automation_software).
 
 #### What is a Build process?
 
